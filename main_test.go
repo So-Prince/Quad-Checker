@@ -14,9 +14,9 @@ func TestQuadRenderers(t *testing.T) {
 	}{
 		{name: "quadA", draw: quadA, want: "o--o\n|  |\no--o\n"},
 		{name: "quadB", draw: quadB, want: "/**\\\n*  *\n\\**/\n"},
-		{name: "quadC", draw: quadC, want: "ABBA\nB  B\nCCBC\n"},
-		{name: "quadD", draw: quadD, want: "ACAC\nB  B\nABAC\n"},
-		{name: "quadE", draw: quadE, want: "ACCC\nB  B\nCCCA\n"},
+		{name: "quadC", draw: quadC, want: "ABBA\nB  B\nCBBC\n"},
+		{name: "quadD", draw: quadD, want: "ABBC\nB  B\nABBC\n"},
+		{name: "quadE", draw: quadE, want: "ABBC\nB  B\nCBBA\n"},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
