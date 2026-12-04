@@ -1,32 +1,72 @@
 # Quad Checker
 
-A Go exercise for identifying and validating rectangular text patterns produced by Quad-style programs.
+A Go command-line program that reads a rectangular text pattern from standard input and identifies which of the five Quad generators could have produced it.
 
-## Overview
-The repository includes Go source code, a Go module, and reference/output directories for the Quad variants. The exercise focuses on comparing program output with expected patterns and reporting matching candidates.
+## Features
+
+- Implements the QuadA–QuadE pattern generators.
+- Uses one shared renderer to keep border and corner handling consistent.
+- Reads patterns from standard input.
+- Supports Unix and Windows line endings and input with or without a final newline.
+- Reports every matching generator, including ambiguous one-cell patterns.
+- Includes unit tests and GitHub Actions CI.
 
 ## Requirements
-- Go installed. The module declares its Go version in go.mod.
 
-    go version
+- Go 1.22 or later.
+- No third-party dependencies.
 
 ## Run
-From the repository root:
 
-    go run .
+Pipe a generated pattern into the checker:
 
-Review the program's input and output expectations in the source before supplying test data.
+```bash
+go run . <<'EOF'
+o---o
+|   |
+o---o
+EOF
+```
 
-## Quality checks
-    go test ./...
-    go vet ./...
+Expected output:
 
-## Concepts practised
-- String processing and comparison
-- Input/output handling
-- Functions and package organisation
-- Validation against expected output
-- Command-line program development
+```text
+[quadA] [5] [3]
+```
+
+You can also redirect a file:
+
+```bash
+go run . < pattern.txt
+```
+
+When no generator matches, the program prints:
+
+```text
+Not a quad function
+```
+
+## Pattern variants
+
+- **QuadA:** `o`, `-`, and `|` borders.
+- **QuadB:** slash/backslash corners and `*` borders.
+- **QuadC:** `A` top corners, `C` bottom corners, and `B` borders.
+- **QuadD:** `A` left corners, `C` right corners, and `B` borders.
+- **QuadE:** `A` on the top-left and bottom-right, `C` on the other corners, and `B` borders.
+
+Small degenerate shapes can match more than one variant because their visible output is identical. The checker reports all valid matches.
+
+## Development
+
+```bash
+gofmt -w .
+go vet ./...
+go test -race ./...
+go build ./...
+```
+
+Tests cover each renderer, shape identification, line-ending normalisation, invalid input, ambiguous degenerate shapes, and CLI output.
 
 ## Author
+
 Prince Ofuru Solomon — [GitHub](https://github.com/So-Prince)
